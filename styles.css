@@ -1,0 +1,165 @@
+/* Smooth scrolling */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Body */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f4;
+}
+
+/* Navbar */
+nav {
+    background: #222;
+    padding: 15px;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: yellow;
+}
+
+/* Paragraphs */
+p {
+    text-align: center;
+    font-size: 18px;
+    color: #444;
+}
+
+/* Image gallery inside sections */
+.gallery-images {
+    text-align: center;
+    margin: 20px;
+}
+
+.gallery-images img {
+    margin: 10px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+    transition: transform 0.3s ease;
+    width: 250px;
+    height: 200px;
+}
+
+.gallery-images img:hover {
+    transform: scale(1.05);
+}
+
+/* Common Section Background Style */
+.section-bg {
+    position: relative;           /* for overlay */
+    height: 100vh;                /* full viewport height */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;      /* vertical alignment */
+    align-items: flex-start;      /* left-aligned text */
+    text-align: left;
+    padding-left: 50px;           /* spacing from left edge */
+    padding-top: 50px;            /* optional top padding */
+    color: white;
+    background-size: cover;       
+    background-position: center;   
+    background-repeat: no-repeat;  
+}
+
+/* Overlay for readability */
+.section-bg::before {
+    content: '';
+    position: absolute;
+    top: 0; 
+    left: 0;
+    width: 100%; 
+    height: 100%;
+    background: rgba(0,0,0,0.4); /* semi-transparent black */
+    z-index: 1;
+}
+
+/* Text above overlay */
+.section-bg h1,
+.section-bg h2,
+.section-bg h3,
+.section-bg p,
+.section-bg button {
+    position: relative;
+    z-index: 2;
+    color: white;  
+    margin: 0;
+}
+
+/* Buttons */
+.section-bg button {
+    background-color: transparent;
+    color: white;
+    font-size: 20px;
+    height: 40px;
+    border: 2px solid white;
+    padding: 0 15px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.section-bg button:hover {
+    color: yellow;
+    border-color: yellow;
+}
+
+/* Different images for each section */
+#Home {
+    background-image: url('images/spakol.jpeg');
+}
+
+#Gallery {
+    background-image: url('images/spakol2.jpg');
+}
+
+#About {
+    background-image: url('images/spakol3.jpg');
+}
+
+#Contact {
+    background-image: url('images/spakol4.jpg'); /* add your contact image */
+}
+/* Gallery images container */
+.gallery-images {
+    display: flex;           /* arrange images in a row */
+    flex-wrap: wrap;         /* wrap to next line on small screens */
+    justify-content: flex-start; /* align left, change to center if desired */
+    gap: 20px;               /* space between images */
+    margin-top: 30px;        /* spacing below section title */
+    z-index: 2;              /* above overlay */
+    position: relative;
+}
+
+/* Individual images */
+.gallery-images img {
+    width: 250px;            /* fixed width */
+    height: 200px;           /* fixed height */
+    object-fit: cover;       
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: pointer;
+}
+
+/* Hover effect */
+.gallery-images img:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 16px rgba(0,0,0,0.5);
+}
